@@ -26,16 +26,20 @@ jobs:
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
+
+      - name: Prepare administration site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site/assets
+          cp index.html styles.css admin-api.js admin-app.js admin-config.js .nojekyll _site/
+          cp assets/payment-organizer-logo.png _site/assets/
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "_site"
 
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
-
-# Retry deployment requested 2026-07-18
