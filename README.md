@@ -1,6 +1,8 @@
 # Payment Organizer administration
 
-Independent static administration frontend for the Payment Organizer platform. It must be deployed from its own repository and URL, never inside the public GitHub Pages site.
+> **ARCHIVED / MIGRATED:** el panel mantenido fue trasladado a `https://visualnetworkdev.github.io/finanzas/admin/`. Este repositorio queda disponible temporalmente como respaldo de migración y no debe recibir funciones nuevas. Su sitio puede seguir respondiendo durante la transición, pero la seguridad continúa dependiendo del backend.
+
+Independent legacy administration frontend for the Payment Organizer platform. The active source now lives in the consolidated `finanzas` repository under `/admin/`, while remaining unauthenticated from the public navigation and protected by the same server-side ADMIN checks.
 
 ## Security boundary
 
