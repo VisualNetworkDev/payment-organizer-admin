@@ -24,7 +24,7 @@ test('no public-site navigation or administrator identity is embedded', () => {
   const files = ['index.html', 'admin-config.js', 'admin-api.js', 'admin-app.js'].map(read).join('\n');
   assert.doesNotMatch(files, /href="(?:https?:\/\/[^\"]+|\.\.\/|\/)(?:index\.html)?"/i);
   assert.doesNotMatch(files, /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
-  assert.match(read('admin-config.js'), /apiUrl:\s*""/);
+  assert.match(read('admin-config.js'), /apiUrl:\s*"https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec"/);
 });
 
 test('sessions are tab-scoped and server data is inserted as text', () => {
