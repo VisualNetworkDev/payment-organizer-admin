@@ -10,7 +10,7 @@ The browser stores its session only in `sessionStorage`; closing the tab removes
 
 ## Capabilities
 
-- Passwordless administrative login.
+- Administrator-only email and password login, verified exclusively by Apps Script.
 - Dashboard metrics and recent administrative activity.
 - User search/filter/detail, name, plan, state, role, session/device revocation, and private notes.
 - App versions, minimum versions, release notes, downloads, and required-update state.
@@ -27,4 +27,4 @@ The browser stores its session only in `sessionStorage`; closing the tab removes
 5. Deploy on a different HTTPS URL from the public site.
 6. Verify USER, expired, revoked, suspended, and non-allowlisted sessions receive no administrative data.
 
-The first administrator email is configured only in the backend `ADMIN_EMAILS` Script Property and then registered through the normal verified-email flow.
+The administrator email is configured only in the backend `ADMIN_EMAILS` Script Property. Its keyed password verifier is stored in `ADMIN_PASSWORD_HASH`, and the account is created by running `provisionConfiguredAdministrators()` privately in Apps Script. Public registration cannot create administrators.

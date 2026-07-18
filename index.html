@@ -22,22 +22,13 @@
       <div class="brand"><img src="assets/payment-organizer-logo.png" alt="" width="48" height="48"><span>Payment Organizer</span></div>
       <p class="eyebrow">Acceso administrativo</p>
       <h1 id="login-title">Gestiona la plataforma con seguridad.</h1>
-      <p class="login-copy">El acceso requiere correo verificado, rol ADMIN y un código temporal. La dirección del panel no sustituye la autenticación.</p>
+      <p class="login-copy">El acceso requiere una cuenta privada activa con rol ADMIN. El correo y la contraseña se verifican exclusivamente en el backend.</p>
 
-      <div data-login-request>
-        <form data-admin-login-form novalidate>
-          <label>Correo administrativo<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
-          <button class="button button-primary button-full" type="submit">Enviar código</button>
-        </form>
-      </div>
-      <div data-login-confirm hidden>
-        <p>Introduce el código de seis dígitos enviado a tu correo.</p>
-        <form data-admin-code-form novalidate>
-          <label>Código de seguridad<input class="code-input" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
-          <button class="button button-primary button-full" type="submit">Confirmar acceso</button>
-          <button class="button button-quiet button-full" type="button" data-login-back>Usar otro correo</button>
-        </form>
-      </div>
+      <form data-admin-login-form novalidate>
+        <label>Correo administrativo<input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+        <label>Contraseña<input name="password" type="password" autocomplete="current-password" minlength="12" maxlength="200" required></label>
+        <button class="button button-primary button-full" type="submit">Iniciar sesión</button>
+      </form>
       <p class="status" role="status" data-login-status></p>
     </section>
   </main>

@@ -4,7 +4,6 @@
   const api = window.AdminApi;
   const state = {
     session: api && api.getSession(),
-    pendingEmail: "",
     currentSection: "dashboard",
     busy: false,
     userPage: 1,
@@ -38,9 +37,7 @@
   }
 
   function bindLogin() {
-    by("[data-admin-login-form]").addEventListener("submit", requestAdminCode);
-    by("[data-admin-code-form]").addEventListener("submit", confirmAdminCode);
-    by("[data-login-back]").addEventListener("click", resetLogin);
+    by("[data-admin-login-form]").addEventListener("submit", loginAdmin);
   }
 
   function bindShell() {
@@ -58,55 +55,25 @@
     by("[data-action-form]").addEventListener("submit", submitConfirmedAction);
   }
 
-  async function requestAdminCode(event) {
+  async function loginAdmin(event) {
     event.preventDefault();
     const form = event.currentTarget;
     if (!validateForm(form) || state.busy) return;
-    state.pendingEmail = form.elements.email.value.trim().toLowerCase();
+    const email = form.elements.email.value.trim().toLowerCase();
+    const password = form.elements.password.value;
     setFormBusy(form, true);
-    setStatus(by("[data-login-status]"), "Enviando código…");
+    setStatus(by("[data-login-status]"), "Verificando acceso…");
     try {
-      const result = await api.request("requestLoginCode", { email: state.pendingEmail, sessionType: "ADMIN" });
-      by("[data-login-request]").hidden = true;
-      by("[data-login-confirm]").hidden = false;
-      setStatus(by("[data-login-status]"), result.message || "Si el acceso es válido, recibirás un código.", "success");
-      by("[data-admin-code-form] input").focus();
-    } catch (error) {
-      setStatus(by("[data-login-status]"), message(error), "error");
-    } finally {
-      setFormBusy(form, false);
-    }
-  }
-
-  async function confirmAdminCode(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    if (!validateForm(form) || state.busy) return;
-    const code = form.elements.code.value.replace(/\D/g, "");
-    if (code.length !== 6) {
-      setStatus(by("[data-login-status]"), "Introduce los seis dígitos del código.", "error");
-      return;
-    }
-    setFormBusy(form, true);
-    setStatus(by("[data-login-status]"), "Verificando permisos…");
-    try {
-      const result = await api.request("confirmLogin", { email: state.pendingEmail, code, sessionType: "ADMIN" });
+      const result = await api.request("adminPasswordLogin", { email, password });
       api.saveSession(result.session, result.profile);
       state.session = api.getSession();
+      form.reset();
       showAdmin();
     } catch (error) {
       setStatus(by("[data-login-status]"), message(error), "error");
     } finally {
       setFormBusy(form, false);
     }
-  }
-
-  function resetLogin() {
-    state.pendingEmail = "";
-    by("[data-login-request]").hidden = false;
-    by("[data-login-confirm]").hidden = true;
-    by("[data-admin-code-form]").reset();
-    setStatus(by("[data-login-status]"), "");
   }
 
   function disableLogin(text) {
