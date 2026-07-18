@@ -37,3 +37,5 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+# Retry deployment requested 2026-07-18
